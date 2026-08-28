@@ -906,20 +906,182 @@ body {
     display: none !important;
 }
 
-/* Responsive adjustments */
+/* ==========================================
+   OPTIMISATIONS MOBILE & PETITS ÉCRANS (<= 768px)
+   ========================================== */
 @media (max-width: 768px) {
     .app-container {
-        padding: 16px 12px 50px 12px;
+        padding: 12px 8px 40px 8px;
     }
+
+    .card-header {
+        padding: 32px 16px 24px 16px;
+    }
+
+    .event-title {
+        font-size: 2.1rem;
+        line-height: 1.2;
+    }
+
+    .event-subtitle {
+        font-size: 0.98rem;
+        padding: 0 4px;
+    }
+
+    /* Compte à rebours plus compact sur mobile */
+    .countdown-section {
+        padding: 18px 10px;
+    }
+
+    .countdown-timer {
+        gap: 8px;
+    }
+
+    .time-block {
+        min-width: 58px;
+        padding: 8px 6px;
+    }
+
+    .time-block .number {
+        font-size: 1.6rem;
+    }
+
+    .time-separator {
+        font-size: 1.3rem;
+        margin-top: -10px;
+    }
+
+    /* Grille d'informations en colonne unique sur mobile */
     .details-grid {
         grid-template-columns: 1fr;
-        padding: 20px 16px;
+        padding: 16px 12px;
+        gap: 14px;
     }
+
+    .detail-card {
+        padding: 16px 14px;
+        gap: 14px;
+        border-radius: var(--radius-md);
+    }
+
+    .detail-icon-wrapper {
+        width: 44px;
+        height: 44px;
+        font-size: 1.2rem;
+    }
+
+    .detail-value {
+        font-size: 1.15rem;
+    }
+
+    .card-actions {
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+        margin-top: 12px;
+    }
+
+    .btn-chip {
+        width: 100%;
+        justify-content: center;
+        padding: 10px 14px;
+    }
+
+    /* Boutons d'actions rapides pleine largeur */
+    .quick-actions {
+        flex-direction: column;
+        padding: 0 16px 24px 16px;
+        gap: 10px;
+    }
+
+    .btn-primary-gradient,
+    .btn-secondary-light {
+        width: 100%;
+        justify-content: center;
+        padding: 13px 16px;
+        font-size: 0.95rem;
+    }
+
+    /* Interface Admin mobile */
+    .admin-top-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        padding: 16px;
+        text-align: center;
+    }
+
+    .admin-actions {
+        width: 100%;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .admin-actions button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .admin-card {
+        padding: 20px 14px;
+    }
+
     .theme-options-grid {
         grid-template-columns: repeat(3, 1fr);
         gap: 8px;
     }
+
     .form-row {
         grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    /* Empêche le zoom automatique sur iOS lors du focus sur les champs */
+    .form-group input,
+    .form-group textarea {
+        font-size: 16px;
+    }
+
+    .admin-actions-bar {
+        flex-direction: column-reverse;
+        gap: 10px;
+    }
+
+    .admin-actions-bar button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Toasts en bas pleine largeur sur mobile */
+    .toast-container {
+        bottom: 16px;
+        left: 12px;
+        right: 12px;
+        width: auto;
+    }
+
+    .toast {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Très petits écrans (ex: iPhone SE, petits smartphones Android) */
+@media (max-width: 380px) {
+    .event-title {
+        font-size: 1.75rem;
+    }
+
+    .time-block {
+        min-width: 50px;
+        padding: 6px 2px;
+    }
+
+    .time-block .number {
+        font-size: 1.35rem;
+    }
+
+    .theme-options-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
