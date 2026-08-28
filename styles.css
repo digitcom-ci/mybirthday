@@ -97,6 +97,7 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+    -webkit-tap-highlight-color: transparent;
 }
 
 html {
@@ -1152,37 +1153,463 @@ body {
     display: none !important;
 }
 
+/* ==========================================
+   RESPONSIVE DESIGN (TABLETS & MOBILE SMARTPHONES)
+   ========================================== */
+
+/* Tablet & Large Mobile Screens (<= 768px) */
 @media (max-width: 768px) {
-    .theme-options-grid {
-        grid-template-columns: repeat(3, 1fr);
+    .app-container {
+        padding: 16px 12px 50px 12px;
     }
-    
+
+    .invitation-card {
+        border-radius: var(--radius-lg);
+    }
+
+    .card-header {
+        padding: 36px 20px 24px 20px;
+    }
+
     .event-title {
-        font-size: 2.1rem;
+        font-size: 2.2rem;
+    }
+
+    .event-subtitle {
+        font-size: 1rem;
+    }
+
+    .countdown-section {
+        padding: 20px 14px;
+    }
+
+    .countdown-timer {
+        gap: 10px;
+    }
+
+    .time-block {
+        min-width: 64px;
+        padding: 8px 10px;
+    }
+
+    .time-block .number {
+        font-size: 1.8rem;
     }
 
     .details-grid {
         grid-template-columns: 1fr;
-        padding: 20px;
+        padding: 20px 16px;
         gap: 14px;
+    }
+
+    .quick-actions {
+        padding: 0 20px 24px 20px;
+        gap: 10px;
     }
 
     .form-row {
         grid-template-columns: 1fr;
     }
 
-    .kpi-grid {
-        grid-template-columns: repeat(2, 1fr);
+    .rsvp-section {
+        padding: 32px 20px;
+    }
+
+    .rsvp-header h2 {
+        font-size: 1.5rem;
     }
 
     .admin-top-bar {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
         gap: 14px;
+        padding: 16px;
+    }
+
+    .admin-brand {
+        text-align: center;
+    }
+
+    .admin-badge {
+        justify-content: center;
     }
 
     .admin-actions {
         width: 100%;
-        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .admin-actions button {
+        flex: 1;
+        justify-content: center;
+        padding: 10px 12px;
+        font-size: 0.85rem;
+    }
+
+    .admin-card {
+        padding: 20px 16px;
+    }
+
+    .theme-options-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .admin-actions-bar {
+        flex-direction: column-reverse;
+        gap: 10px;
+    }
+
+    .admin-actions-bar button {
+        width: 100%;
+        justify-content: center;
     }
 }
+
+/* Smartphone Standards (<= 576px) */
+@media (max-width: 576px) {
+    body {
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .app-container {
+        padding: 10px 8px 40px 8px;
+    }
+
+    .invitation-card {
+        border-radius: var(--radius-md);
+        border-width: 1px;
+    }
+
+    .card-header {
+        padding: 28px 14px 20px 14px;
+    }
+
+    .card-header::before {
+        width: 80px;
+        height: 4px;
+    }
+
+    .header-badge {
+        font-size: 0.75rem;
+        padding: 5px 12px;
+        margin-bottom: 12px;
+    }
+
+    .event-title {
+        font-size: 1.85rem;
+        line-height: 1.2;
+        margin-bottom: 10px;
+    }
+
+    .event-subtitle {
+        font-size: 0.92rem;
+        margin-bottom: 18px;
+        line-height: 1.45;
+    }
+
+    .host-avatar {
+        padding: 6px 14px 6px 8px;
+        gap: 10px;
+    }
+
+    .avatar-circle {
+        width: 36px;
+        height: 36px;
+        font-size: 1.1rem;
+    }
+
+    .host-name {
+        font-size: 0.95rem;
+    }
+
+    /* Countdown Fix on Mobile Phones */
+    .countdown-section {
+        padding: 16px 8px;
+    }
+
+    .countdown-title {
+        font-size: 0.78rem;
+        margin-bottom: 12px;
+    }
+
+    .countdown-timer {
+        gap: 6px;
+        justify-content: center;
+    }
+
+    .time-block {
+        min-width: 56px;
+        padding: 8px 4px;
+        border-radius: 10px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .time-block .number {
+        font-size: 1.45rem;
+    }
+
+    .time-block .label {
+        font-size: 0.65rem;
+        letter-spacing: 0.5px;
+        margin-top: 2px;
+    }
+
+    .time-separator {
+        font-size: 1.1rem;
+        margin-top: -8px;
+    }
+
+    /* Details Grid & Cards on Mobile */
+    .details-grid {
+        padding: 16px 12px;
+        gap: 12px;
+    }
+
+    .detail-card {
+        padding: 14px 12px;
+        gap: 12px;
+        border-radius: 14px;
+    }
+
+    .detail-icon-wrapper {
+        width: 44px;
+        height: 44px;
+        font-size: 1.15rem;
+        border-radius: 10px;
+    }
+
+    .detail-value {
+        font-size: 1.1rem;
+    }
+
+    .detail-subtext {
+        font-size: 0.88rem;
+    }
+
+    .card-actions {
+        flex-direction: column;
+        width: 100%;
+        gap: 6px;
+        margin-top: 10px;
+    }
+
+    .btn-chip {
+        width: 100%;
+        justify-content: center;
+        padding: 8px 12px;
+        font-size: 0.82rem;
+    }
+
+    /* Full Width CTAs on Mobile */
+    .quick-actions {
+        flex-direction: column;
+        width: 100%;
+        padding: 0 12px 20px 12px;
+        gap: 10px;
+    }
+
+    .btn-primary-gradient,
+    .btn-secondary-light {
+        width: 100%;
+        justify-content: center;
+        padding: 13px 18px;
+        font-size: 0.95rem;
+        text-align: center;
+    }
+
+    /* RSVP Form Fixes & iOS Safari Zoom Prevention */
+    .rsvp-section {
+        padding: 24px 14px;
+    }
+
+    .rsvp-header {
+        margin-bottom: 20px;
+    }
+
+    .rsvp-header h2 {
+        font-size: 1.35rem;
+    }
+
+    .rsvp-header p {
+        font-size: 0.88rem;
+    }
+
+    .form-group label {
+        font-size: 0.82rem;
+    }
+
+    /* Font-size 16px prevents iOS Safari auto-zoom on input focus */
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        font-size: 16px;
+        padding: 11px 12px;
+    }
+
+    .input-with-icon input,
+    .select-with-icon select {
+        padding-left: 38px;
+    }
+
+    .input-with-icon i,
+    .select-with-icon i {
+        left: 12px;
+        font-size: 0.92rem;
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 14px;
+        font-size: 1rem;
+    }
+
+    /* Admin View Adjustments */
+    .admin-tabs {
+        gap: 6px;
+    }
+
+    .tab-btn {
+        flex: 1;
+        justify-content: center;
+        padding: 10px 6px;
+        font-size: 0.82rem;
+        gap: 6px;
+    }
+
+    .theme-options-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .theme-option-card {
+        padding: 10px 6px;
+    }
+
+    .theme-swatch {
+        width: 28px;
+        height: 28px;
+    }
+
+    .theme-option-card span {
+        font-size: 0.75rem;
+    }
+
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        margin-bottom: 20px;
+    }
+
+    .kpi-card {
+        padding: 12px 8px;
+    }
+
+    .kpi-number {
+        font-size: 1.6rem;
+    }
+
+    .kpi-label {
+        font-size: 0.7rem;
+    }
+
+    .table-responsive {
+        border-radius: 8px;
+        border: 1px solid var(--card-border);
+        margin-top: 10px;
+    }
+
+    .rsvp-table th,
+    .rsvp-table td {
+        padding: 10px 8px;
+        font-size: 0.82rem;
+        white-space: nowrap;
+    }
+
+    /* Modals & Toasts on Mobile */
+    .modal-backdrop {
+        padding: 12px;
+    }
+
+    .modal-card {
+        padding: 20px 16px;
+        border-radius: 18px;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .modal-header h2 {
+        font-size: 1.1rem;
+    }
+
+    .toast-container {
+        bottom: 16px;
+        left: 12px;
+        right: 12px;
+        width: auto;
+        max-width: none;
+    }
+
+    .toast {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        font-size: 0.85rem;
+        padding: 12px 16px;
+    }
+}
+
+/* Extra Small Smartphones (<= 380px, e.g. iPhone SE, Galaxy Fold screen) */
+@media (max-width: 380px) {
+    .event-title {
+        font-size: 1.6rem;
+    }
+
+    .countdown-timer {
+        gap: 3px;
+    }
+
+    .time-block {
+        min-width: 48px;
+        padding: 6px 2px;
+    }
+
+    .time-block .number {
+        font-size: 1.25rem;
+    }
+
+    .time-block .label {
+        font-size: 0.6rem;
+        letter-spacing: 0.2px;
+    }
+
+    .time-separator {
+        font-size: 1rem;
+        margin-top: -6px;
+    }
+
+    .detail-card {
+        padding: 12px 10px;
+        gap: 10px;
+    }
+
+    .detail-icon-wrapper {
+        width: 38px;
+        height: 38px;
+        font-size: 1rem;
+    }
+
+    .detail-value {
+        font-size: 1rem;
+    }
+
+    .theme-options-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
