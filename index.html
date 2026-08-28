@@ -145,21 +145,29 @@
                                 <span class="detail-label">Note Importante</span>
                                 <h3 class="detail-value note-title" id="displayNoteTitle">À savoir absolument</h3>
                                 <p class="detail-subtext note-text" id="displayNote">
-                                    Merci de me confirmer votre présence avant le 10 Octobre afin d'organiser le buffet.
                                     Piscine chauffée disponible ! N'oubliez pas votre maillot et votre bonne humeur. 🍾🎉
                                 </p>
                             </div>
                         </div>
 
                     </div>
-<footer class="card-footer">
+
+                    <!-- Quick Actions (Calendar & Share) -->
+                    <div class="quick-actions">
+                        <button class="btn-primary-gradient" id="btnOpenCalendarModal">
+                            <i class="fa-regular fa-calendar-plus"></i> Ajouter à mon Agenda
+                        </button>
+                        <button class="btn-secondary-light" id="btnShareInvite">
+                            <i class="fa-solid fa-share-nodes"></i> Partager l'invitation
+                        </button>
+                    </div>
+
+                    <footer class="card-footer">
                         <p>🎉 Hâte de vous retrouver pour faire la fête ! 🎉</p>
-                        <!-- Discrete Link for Birthday Host Admin access with passcode modal trigger -->
                         <button id="btnOpenPinModal" class="btn-link-admin">
                             <i class="fa-solid fa-lock"></i> Accès Organisateur
                         </button>
                     </footer>
-
 
                 </article>
             </main>
@@ -186,188 +194,119 @@
                 </div>
             </header>
 
-            <div class="admin-tabs">
-                <button class="tab-btn active" id="tabBtnEdit"><i class="fa-solid fa-pen-to-square"></i> Modifier les Informations</button>
-                <button class="tab-btn" id="tabBtnRsvps"><i class="fa-solid fa-list-check"></i> Liste des Réponses (<span id="rsvpCountBadge">0</span>)</button>
-            </div>
-
-            <!-- TAB 1: Edit Invitation Data -->
-            <div id="tabContentEdit" class="tab-content active">
-                <div class="admin-card">
-                    
-                    <!-- THEME SELECTOR BOX IN ADMIN VIEW -->
-                    <div class="theme-selector-box">
-                        <div class="theme-selector-title">
-                            <i class="fa-solid fa-palette"></i>
-                            <div>
-                                <h4>Choix du Thème Visuel de l'Invitation</h4>
-                                <p>Sélectionnez l'ambiance de couleurs que verront vos invités.</p>
-                            </div>
-                        </div>
-                        <div class="theme-options-grid">
-                            <button type="button" class="theme-option-card active" data-theme-id="default">
-                                <div class="theme-swatch swatch-default"></div>
-                                <span>Violet Élégant</span>
-                            </button>
-                            <button type="button" class="theme-option-card" data-theme-id="gold">
-                                <div class="theme-swatch swatch-gold"></div>
-                                <span>Or & Luxe</span>
-                            </button>
-                            <button type="button" class="theme-option-card" data-theme-id="rosegold">
-                                <div class="theme-swatch swatch-rosegold"></div>
-                                <span>Rose Gold</span>
-                            </button>
-                            <button type="button" class="theme-option-card" data-theme-id="emerald">
-                                <div class="theme-swatch swatch-emerald"></div>
-                                <span>Émeraude</span>
-                            </button>
-                            <button type="button" class="theme-option-card" data-theme-id="cyan">
-                                <div class="theme-swatch swatch-cyan"></div>
-                                <span>Lagon Cyan</span>
-                            </button>
+            <div class="admin-card">
+                
+                <!-- THEME SELECTOR BOX IN ADMIN VIEW -->
+                <div class="theme-selector-box">
+                    <div class="theme-selector-title">
+                        <i class="fa-solid fa-palette"></i>
+                        <div>
+                            <h4>Choix du Thème Visuel de l'Invitation</h4>
+                            <p>Sélectionnez l'ambiance de couleurs que verront vos invités.</p>
                         </div>
                     </div>
-
-                    <h3><i class="fa-solid fa-sliders"></i> Personnaliser l'invitation</h3>
-                    <p class="admin-subtext">Ces modifications seront immédiatement visibles par vos invités sur leur interface.</p>
-
-                    <form id="adminEditForm" class="admin-form">
-                        <div class="form-section-title">Sécurité Accès Organisateur</div>
-                        <div class="form-group">
-                            <label for="editPinCode">Code PIN pour accéder à cet Espace Organisateur</label>
-                            <div class="input-with-icon">
-                                <i class="fa-solid fa-key"></i>
-                                <input type="password" id="editPinCode" value="1507" maxlength="10" placeholder="Ex: 1507">
-                            </div>
-                            <small class="help-text">Ce code est demandé lorsque l'on clique sur le bouton "Accès Organisateur". (Code actuel: <strong>1507</strong>)</small>
-                        </div>
-
-                        <div class="form-section-title">Informations Générales</div>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="editHost">Nom de la personne honorée</label>
-                                <input type="text" id="editHost" value="Alexandre">
-                            </div>
-                            <div class="form-group">
-                                <label for="editTitle">Titre de l'évènement</label>
-                                <input type="text" id="editTitle" value="Célébrons mon Anniversaire !">
-                            </div>
-                        </div>
-                        
-                        <div class="form-section-title">Date & Heure</div>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="editDate">Date affichée aux invités</label>
-                                <input type="text" id="editDate" value="Samedi 24 Octobre 2026">
-                            </div>
-                            <div class="form-group">
-                                <label for="editIsoDate">Date du Compte à rebours</label>
-                                <input type="datetime-local" id="editIsoDate" value="2026-10-24T19:30">
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="editTime">Heure affichée</label>
-                            <input type="text" id="editTime" value="À partir de 19h30">
-                        </div>
-
-                        <div class="form-section-title">Lieu & Emplacement</div>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="editLocation">Nom du Lieu</label>
-                                <input type="text" id="editLocation" value="La Villa des Fêtes">
-                            </div>
-                            <div class="form-group">
-                                <label for="editAddress">Adresse complète</label>
-                                <input type="text" id="editAddress" value="45 Avenue des Champs-Élysées, 75008 Paris">
-                            </div>
-                        </div>
-
-                        <div class="form-section-title">Thème & Note Importante</div>
-                        <div class="form-group">
-                            <label for="editTheme">Thème de l'anniversaire</label>
-                            <input type="text" id="editTheme" value="Chic & Paillettes ✨">
-                        </div>
-                        <div class="form-group">
-                            <label for="editThemeSubtext">Description du thème / Code vestimentaire</label>
-                            <input type="text" id="editThemeSubtext" value="Sortez vos plus belles tenues brillantes et élégantes !">
-                        </div>
-                        <div class="form-group">
-                            <label for="editNoteTitle">Titre de la note importante</label>
-                            <input type="text" id="editNoteTitle" value="À savoir absolument">
-                        </div>
-                        <div class="form-group">
-                            <label for="editNote">Contenu de la Note Importante</label>
-                            <textarea id="editNote" rows="3">Merci de me me confirmer votre présence avant le 10 Octobre afin d'organiser le buffet. Piscine chauffée disponible ! N'oubliez pas votre maillot et votre bonne humeur. 🍾🎉</textarea>
-                        </div>
-
-                        <div class="admin-actions-bar">
-                            <button type="button" class="btn-secondary-light" id="btnResetDefault">Réinitialiser les valeurs</button>
-                            <button type="submit" class="btn-primary-gradient"><i class="fa-solid fa-floppy-disk"></i> Enregistrer les modifications</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-
-            <!-- TAB 2: RSVPs List Dashboard -->
-            <div id="tabContentRsvps" class="tab-content">
-                <div class="admin-card">
-                    <div class="rsvp-summary-header">
-                        <div>
-                            <h3><i class="fa-solid fa-users"></i> Réponses des Invités</h3>
-                            <p class="admin-subtext">Retrouvez la liste complète des invités ayant répondu.</p>
-                        </div>
-                        <button id="btnClearRsvps" class="btn-chip btn-chip-danger">
-                            <i class="fa-solid fa-trash"></i> Vider la liste
+                    <div class="theme-options-grid">
+                        <button type="button" class="theme-option-card active" data-theme-id="default">
+                            <div class="theme-swatch swatch-default"></div>
+                            <span>Violet Élégant</span>
+                        </button>
+                        <button type="button" class="theme-option-card" data-theme-id="gold">
+                            <div class="theme-swatch swatch-gold"></div>
+                            <span>Or & Luxe</span>
+                        </button>
+                        <button type="button" class="theme-option-card" data-theme-id="rosegold">
+                            <div class="theme-swatch swatch-rosegold"></div>
+                            <span>Rose Gold</span>
+                        </button>
+                        <button type="button" class="theme-option-card" data-theme-id="emerald">
+                            <div class="theme-swatch swatch-emerald"></div>
+                            <span>Émeraude</span>
+                        </button>
+                        <button type="button" class="theme-option-card" data-theme-id="cyan">
+                            <div class="theme-swatch swatch-cyan"></div>
+                            <span>Lagon Cyan</span>
                         </button>
                     </div>
-
-                    <!-- Summary KPI Stats -->
-                    <div class="kpi-grid">
-                        <div class="kpi-card kpi-yes">
-                            <span class="kpi-number" id="kpiYes">0</span>
-                            <span class="kpi-label">Présents</span>
-                        </div>
-                        <div class="kpi-card kpi-plus">
-                            <span class="kpi-number" id="kpiTotalPeople">0</span>
-                            <span class="kpi-label">Total Personnes (+1)</span>
-                        </div>
-                        <div class="kpi-card kpi-maybe">
-                            <span class="kpi-number" id="kpiMaybe">0</span>
-                            <span class="kpi-label">Incertains</span>
-                        </div>
-                        <div class="kpi-card kpi-no">
-                            <span class="kpi-number" id="kpiNo">0</span>
-                            <span class="kpi-label">Absents</span>
-                        </div>
-                    </div>
-
-                    <!-- RSVP Table -->
-                    <div class="table-responsive">
-                        <table class="rsvp-table">
-                            <thead>
-                                <tr>
-                                    <th>Nom & Prénom</th>
-                                    <th>Statut</th>
-                                    <th>Accompagnants</th>
-                                    <th>Régime / Remarques</th>
-                                    <th>Message / Playlist</th>
-                                    <th>Date</th>
-                                </tr>
-                            </thead>
-                            <tbody id="rsvpTableBody">
-                                <!-- Dynamic rows -->
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <div id="emptyRsvpNotice" class="empty-notice hidden">
-                        <i class="fa-regular fa-folder-open"></i>
-                        <p>Aucune réponse enregistrée pour le moment.</p>
-                    </div>
-
                 </div>
-            </div>
 
+                <h3><i class="fa-solid fa-sliders"></i> Personnaliser l'invitation</h3>
+                <p class="admin-subtext">Ces modifications seront immédiatement enregistrées et visibles par vos invités sur leur interface.</p>
+
+                <form id="adminEditForm" class="admin-form">
+                    <div class="form-section-title">Sécurité Accès Organisateur</div>
+                    <div class="form-group">
+                        <label for="editPinCode">Code PIN pour accéder à cet Espace Organisateur</label>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-key"></i>
+                            <input type="password" id="editPinCode" value="1507" maxlength="10" placeholder="Ex: 1507">
+                        </div>
+                        <small class="help-text">Ce code est demandé lorsque l'on clique sur le bouton "Accès Organisateur". (Code par défaut : <strong>1507</strong>)</small>
+                    </div>
+
+                    <div class="form-section-title">Informations Générales</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editHost">Nom de la personne honorée</label>
+                            <input type="text" id="editHost" value="Alexandre">
+                        </div>
+                        <div class="form-group">
+                            <label for="editTitle">Titre de l'évènement</label>
+                            <input type="text" id="editTitle" value="Célébrons mon Anniversaire !">
+                        </div>
+                    </div>
+                    
+                    <div class="form-section-title">Date & Heure</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editDate">Date affichée aux invités</label>
+                            <input type="text" id="editDate" value="Samedi 24 Octobre 2026">
+                        </div>
+                        <div class="form-group">
+                            <label for="editIsoDate">Date du Compte à rebours</label>
+                            <input type="datetime-local" id="editIsoDate" value="2026-10-24T19:30">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="editTime">Heure affichée</label>
+                        <input type="text" id="editTime" value="À partir de 19h30">
+                    </div>
+
+                    <div class="form-section-title">Lieu & Emplacement</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editLocation">Nom du Lieu</label>
+                            <input type="text" id="editLocation" value="La Villa des Fêtes">
+                        </div>
+                        <div class="form-group">
+                            <label for="editAddress">Adresse complète</label>
+                            <input type="text" id="editAddress" value="45 Avenue des Champs-Élysées, 75008 Paris">
+                        </div>
+                    </div>
+
+                    <div class="form-section-title">Thème & Note Importante</div>
+                    <div class="form-group">
+                        <label for="editTheme">Thème de l'anniversaire</label>
+                        <input type="text" id="editTheme" value="Chic & Paillettes ✨">
+                    </div>
+                    <div class="form-group">
+                        <label for="editThemeSubtext">Description du thème / Code vestimentaire</label>
+                        <input type="text" id="editThemeSubtext" value="Sortez vos plus belles tenues brillantes et élégantes !">
+                    </div>
+                    <div class="form-group">
+                        <label for="editNoteTitle">Titre de la note importante</label>
+                        <input type="text" id="editNoteTitle" value="À savoir absolument">
+                    </div>
+                    <div class="form-group">
+                        <label for="editNote">Contenu de la Note Importante</label>
+                        <textarea id="editNote" rows="3">Piscine chauffée disponible ! N'oubliez pas votre maillot et votre bonne humeur. 🍾🎉</textarea>
+                    </div>
+
+                    <div class="admin-actions-bar">
+                        <button type="button" class="btn-secondary-light" id="btnResetDefault">Réinitialiser les valeurs</button>
+                        <button type="submit" class="btn-primary-gradient"><i class="fa-solid fa-floppy-disk"></i> Enregistrer les modifications</button>
+                    </div>
+                </form>
+            </div>
         </div>
 
     </div>
