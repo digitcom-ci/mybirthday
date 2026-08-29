@@ -11,21 +11,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const DEFAULT_DATA = {
         themeId: "default",
         pinCode: "1507", // Code PIN par défaut pour l'accès organisateur
-        host: "Alexandre",
-        title: "Célébrons mon Anniversaire !",
+        host: "Marisa",
+        title: "viens enjoy",
         subtitle: "Une soirée inoubliable vous attend. Venez faire la fête avec nous !",
         avatarEmoji: "🎉",
-        dateText: "Samedi 24 Octobre 2026",
+        dateText: "Samedi 29 Août 2026",
         dateSubtext: "Marquez la date dans votre agenda !",
-        isoDate: "2026-10-24T19:30",
-        timeText: "À partir de 19h30",
-        timeSubtext: "Accueil des invités dès 19h00",
-        locationName: "La Villa des Fêtes",
-        addressText: "45 Avenue des Champs-Élysées, 75008 Paris",
-        themeName: "Chic & Paillettes ✨",
-        themeSubtext: "Sortez vos plus belles tenues brillantes et élégantes !",
-        noteTitle: "À savoir absolument",
-        noteText: "Piscine chauffée disponible ! N'oubliez pas votre maillot et votre bonne humeur. 🍾🎉"
+        isoDate: "2026-08-29T17:30",
+        timeText: "À partir de 17h30",
+        timeSubtext: "Soyez ponctuels !",
+        locationName: "Airbnb NSA Hotel",
+        addressText: "resto-bar la maison mère",
+        themeName: "A Splitz Older ✨",
+        themeSubtext: "Respectez le dress code !",
+        noteTitle: "Important",
+        noteText: "Merci de me confirmer votre présence avant le 28 Août 19h. NE VENEZ PAS LES MAINS VIDES (N’OUBLIEZ PAS LES CADEAUX !!) APPORTEZ UNE BOUTEILLE *au choix"
     };
 
     let invitationData = loadSavedData();
